@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Winged Breakfast</string>
+    <string name="settings_title">Winged Breakfast settings</string>
+    <string name="speed">Speed</string>
+    <string name="toasters">Toasters</string>
+    <string name="toast">Slices of toast</string>
+    <string name="hint">Left and right change a value. Back saves and closes.</string>
+</resources>

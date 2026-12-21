@@ -1,0 +1,16 @@
+# build output
+android-tv/build/
+# copied or generated from sprites/ at build time
+android-tv/res/drawable-nodpi/flap_*.png
+android-tv/res/drawable-nodpi/toast_*.png
+roku/images/
+*.idsig
+# kept locally only: working notes, source images, sprite-cutting scripts, the earlier 3D version
+WORKLOG.md
+reference-screenshot.png
+Gemini_Generated_Image_*.jpeg
+Image_*.jpeg
+extract_*.py
+index-3d.html
+three.min.js
+docs/roku-screensaver.jpg
