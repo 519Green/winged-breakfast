@@ -1,6 +1,6 @@
 # Winged Breakfast
 
-A screensaver of chrome toasters with feathered wings, and slices of toast, gliding across a black screen. It runs in a browser, as a Windows screensaver, on Android TV, and on Roku.
+A screensaver of chrome toasters with feathered wings, and slices of toast, gliding across a black screen. It runs in a browser, as a Windows screensaver, on Linux, on Android TV, and on Roku.
 
 ![Breakfast on the wing](docs/screensaver.jpg)
 
@@ -14,6 +14,7 @@ The wings beat through eight frames, lined up so the body stays still while the 
 | --- | --- | --- |
 | Browser | `index.html` (needs the `sprites` folder beside it) | none |
 | Windows | `WingedBreakfast.scr`, built from `WingedBreakfast.cs` | dialog with three sliders |
+| Linux | `linux/winged-breakfast`, built from `linux/winged-breakfast.c` | settings screen with three sliders |
 | Android TV | `android-tv/WingedBreakfast-tv.apk` | settings app with three sliders |
 | Roku | `roku/WingedBreakfast-roku.zip` | settings screen with three sliders |
 
@@ -36,6 +37,40 @@ To rebuild it (uses the C# compiler that ships with the .NET Framework, no other
 ```
 
 The sprites are embedded, so the `.scr` is a single file. Settings are stored under `HKCU\Software\WingedBreakfastScreensaver`.
+
+## Linux
+
+`linux/winged-breakfast` is a ready-built program for 64-bit x86 Linux. The artwork is inside it, so it is a single file. It needs SDL2, which most desktops already have (the package is `libsdl2-2.0-0` on Debian and Ubuntu, `SDL2` on Fedora, `sdl2` on Arch), and glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 and later).
+
+```
+chmod +x winged-breakfast
+./winged-breakfast              # full screen on every monitor; any key or mouse movement exits
+./winged-breakfast --window     # in a resizable window (Esc closes)
+./winged-breakfast --settings   # the sliders
+```
+
+![Linux settings screen](docs/linux-settings.jpg)
+
+Settings are stored in `~/.config/winged-breakfast/settings.conf`. `--speed`, `--toasters` and `--toast` override them for one run.
+
+Linux has no single screensaver system, so how it starts when the computer is idle depends on the desktop:
+
+- **XScreenSaver**: copy the program somewhere on your `PATH`, then add this line to the `programs:` list in `~/.xscreensaver`:
+
+  ```
+  "Winged Breakfast"  winged-breakfast --root  \n\
+  ```
+
+  It draws into the window XScreenSaver names in `XSCREENSAVER_WINDOW`, or one given with `--window-id`.
+- **Anything else**: have your idle tool run `winged-breakfast` (for example `xautolock`, or `swayidle` on Sway). GNOME and KDE do not offer a way to plug in a screensaver, so there it can only be started by hand or by such a tool.
+
+To rebuild (needs gcc, make and the SDL2 development package, `libsdl2-dev` on Debian and Ubuntu):
+
+```
+cd linux
+make            # build
+make install    # copy to ~/.local/bin and add menu entries
+```
 
 ## Android TV
 

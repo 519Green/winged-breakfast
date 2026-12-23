@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Winged Breakfast
+Comment=Screensaver of winged toasters and toast
+Exec=winged-breakfast
+Terminal=false
+Categories=Graphics;

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Winged Breakfast Settings
+Comment=Speed and number of toasters and slices of toast
+Exec=winged-breakfast --settings
+Terminal=false
+Categories=Settings;
